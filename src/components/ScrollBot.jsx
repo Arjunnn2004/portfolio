@@ -8,34 +8,38 @@ const SECTION_LABELS = [
 ];
 
 function ScrollBot() {
-  const [progress, setProgress] = useState(0);
+  const [percent, setPercent] = useState(0);
   const [direction, setDirection] = useState(1); // 1 = down, -1 = up
   const [isScrolling, setIsScrolling] = useState(false);
   const [activeLabel, setActiveLabel] = useState("00 // HERO");
   const [isHovered, setIsHovered] = useState(false);
 
+  const botRef = useRef(null);
   const lastScrollY = useRef(0);
+  const targetProgress = useRef(0);
+  const currentProgress = useRef(0);
   const scrollTimeout = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const updateScrollTarget = () => {
       const scrollY = window.scrollY;
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
-      const nextProgress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      const nextProgress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
 
       if (Math.abs(scrollY - lastScrollY.current) > 1) {
         setDirection(scrollY >= lastScrollY.current ? 1 : -1);
         lastScrollY.current = scrollY;
       }
 
-      setProgress(nextProgress);
+      targetProgress.current = nextProgress;
+      setPercent(Math.round(nextProgress * 100));
       setIsScrolling(true);
 
       if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-      scrollTimeout.current = setTimeout(() => setIsScrolling(false), 180);
+      scrollTimeout.current = setTimeout(() => setIsScrolling(false), 200);
 
-      // Detect active section for mono badge
       for (let i = SECTION_LABELS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SECTION_LABELS[i].id);
         if (el) {
@@ -48,39 +52,56 @@ function ScrollBot() {
       }
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateScrollTarget();
+    window.addEventListener("scroll", updateScrollTarget, { passive: true });
+    window.addEventListener("resize", updateScrollTarget, { passive: true });
+
+    let rafId;
+    const animateBot = () => {
+      currentProgress.current +=
+        (targetProgress.current - currentProgress.current) * 0.14;
+
+      if (botRef.current) {
+        const minTop = 88;
+        const maxTop = Math.max(minTop, window.innerHeight - 72);
+        const y = minTop + currentProgress.current * (maxTop - minTop);
+        botRef.current.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      }
+
+      rafId = requestAnimationFrame(animateBot);
+    };
+    rafId = requestAnimationFrame(animateBot);
+
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", updateScrollTarget);
+      window.removeEventListener("resize", updateScrollTarget);
       if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
     };
   }, []);
 
   const handleClick = () => {
-    if (progress > 0.88) {
+    if (targetProgress.current > 0.88) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     const currentIdx = SECTION_LABELS.findIndex((s) => s.label === activeLabel);
-    const nextSection = SECTION_LABELS[Math.min(SECTION_LABELS.length - 1, currentIdx + 1)];
+    const nextSection =
+      SECTION_LABELS[Math.min(SECTION_LABELS.length - 1, currentIdx + 1)];
     const el = document.getElementById(nextSection.id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  // Travel from 14% to 82% of viewport height
-  const topPercent = 14 + progress * 68;
   const eyeOffsetY = isScrolling ? direction * 1.5 : 0;
   const tiltDeg = isScrolling ? direction * -5 : 0;
 
   return (
     <div
-      className="fixed right-3 sm:right-6 z-30 pointer-events-none select-none"
-      style={{
-        top: `${topPercent}vh`,
-        transition: "top 120ms linear",
-      }}
+      ref={botRef}
+      className="fixed top-0 right-3 sm:right-6 z-30 pointer-events-none select-none will-change-transform"
+      style={{ transform: "translate3d(0, 88px, 0)" }}
     >
       <div className="relative flex items-center gap-2.5">
         {/* Mono Status Tooltip on Hover or Active Scroll */}
@@ -101,9 +122,7 @@ function ScrollBot() {
             style={{ backgroundColor: "var(--accent-live)" }}
           />
           <span>{activeLabel}</span>
-          <span style={{ color: "var(--accent)" }}>
-            {Math.round(progress * 100)}%
-          </span>
+          <span style={{ color: "var(--accent)" }}>{percent}%</span>
         </div>
 
         {/* Mini Robot Avatar Button */}
@@ -113,15 +132,11 @@ function ScrollBot() {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           aria-label={
-            progress > 0.88
+            percent > 88
               ? "AI Bot Avatar — Click to scroll to top"
               : "AI Bot Avatar — Click to jump to next section"
           }
-          title={
-            progress > 0.88
-              ? "Back to top"
-              : "Next section"
-          }
+          title={percent > 88 ? "Back to top" : "Next section"}
           className="pointer-events-auto group relative flex h-12 w-12 cursor-pointer items-center justify-center border shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
           style={{
             borderColor: isHovered ? "var(--accent)" : "var(--border-strong)",
@@ -165,8 +180,22 @@ function ScrollBot() {
             />
 
             {/* Side Ears / Sensors */}
-            <rect x="6.5" y="18" width="3.5" height="8" rx="1" fill="var(--accent)" />
-            <rect x="38" y="18" width="3.5" height="8" rx="1" fill="var(--accent)" />
+            <rect
+              x="6.5"
+              y="18"
+              width="3.5"
+              height="8"
+              rx="1"
+              fill="var(--accent)"
+            />
+            <rect
+              x="38"
+              y="18"
+              width="3.5"
+              height="8"
+              rx="1"
+              fill="var(--accent)"
+            />
 
             {/* Visor Screen */}
             <rect
