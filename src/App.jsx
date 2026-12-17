@@ -6,6 +6,7 @@ import DisciplineGrid from "./components/DisciplineGrid";
 import PracticeSection from "./components/PracticeSection";
 import ConnectSection from "./components/ConnectSection";
 import Footer from "./components/Footer";
+import ScrollBot from "./components/ScrollBot";
 
 function App({ initialSection }) {
   const [isDark, setIsDark] = useState(true);
@@ -31,6 +32,7 @@ function App({ initialSection }) {
   return (
     <div className="relative min-h-screen flex flex-col">
       <div className="grain-overlay" aria-hidden="true" />
+      <ScrollBot />
       <Navbar isDark={isDark} toggleTheme={() => setIsDark((d) => !d)} />
       <main className="flex-grow">
         <Hero />
