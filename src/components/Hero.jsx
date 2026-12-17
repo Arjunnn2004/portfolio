@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, FileText, Github, Sparkles } from "./Icons";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
+import NeuralCanvas from "./NeuralCanvas";
 
 function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -27,9 +28,10 @@ function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24"
+      className="relative overflow-hidden mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24"
     >
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <NeuralCanvas />
+      <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="order-2 lg:order-1 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-3">

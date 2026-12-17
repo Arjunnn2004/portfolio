@@ -1,18 +1,22 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import MarqueeStrip from "./components/MarqueeStrip";
 import DisciplineGrid from "./components/DisciplineGrid";
+import ProjectsAndStack from "./components/ProjectsAndStack";
 import PracticeSection from "./components/PracticeSection";
 import ConnectSection from "./components/ConnectSection";
 import Footer from "./components/Footer";
 import ScrollBot from "./components/ScrollBot";
 import Reveal from "./components/Reveal";
+import CommandPalette from "./components/CommandPalette";
 
 function App({ initialSection }) {
   const [isDark, setIsDark] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [botOpen, setBotOpen] = useState(false);
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -23,6 +27,29 @@ function App({ initialSection }) {
       root.classList.remove("dark");
     }
   }, [isDark]);
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const navigateToSection = useCallback((id) => {
+    setPaletteOpen(false);
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 1.1 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
 
   // Initialize Lenis smooth inertia scroll + top progress bar
   useEffect(() => {
@@ -50,7 +77,6 @@ function App({ initialSection }) {
     }
     rafId = requestAnimationFrame(raf);
 
-    // Smooth anchor links via Lenis
     const handleAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;
@@ -74,16 +100,9 @@ function App({ initialSection }) {
 
   useEffect(() => {
     if (initialSection) {
-      const el = document.getElementById(initialSection);
-      if (el) {
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { offset: -72, duration: 1.1 });
-        } else {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }
+      navigateToSection(initialSection);
     }
-  }, [initialSection]);
+  }, [initialSection, navigateToSection]);
 
   return (
     <div className="relative min-h-screen flex flex-col">
@@ -112,18 +131,37 @@ function App({ initialSection }) {
       />
 
       <div className="grain-overlay" aria-hidden="true" />
-      <ScrollBot />
-      <Navbar isDark={isDark} toggleTheme={() => setIsDark((d) => !d)} />
+
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        isDark={isDark}
+        toggleTheme={() => setIsDark((d) => !d)}
+        onNavigate={navigateToSection}
+        onOpenBot={() => setBotOpen(true)}
+      />
+
+      <ScrollBot isOpen={botOpen} setIsOpen={setBotOpen} />
+
+      <Navbar
+        isDark={isDark}
+        toggleTheme={() => setIsDark((d) => !d)}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
       <main className="relative z-10 flex-grow">
         <Hero />
         <MarqueeStrip />
         <Reveal>
           <DisciplineGrid />
         </Reveal>
-        <Reveal delay={80}>
+        <Reveal delay={60}>
+          <ProjectsAndStack />
+        </Reveal>
+        <Reveal delay={60}>
           <PracticeSection />
         </Reveal>
-        <Reveal delay={80}>
+        <Reveal delay={60}>
           <ConnectSection />
         </Reveal>
       </main>

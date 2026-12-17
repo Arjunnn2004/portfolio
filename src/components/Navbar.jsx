@@ -2,7 +2,7 @@ import React from "react";
 import { Sun, Moon, ArrowUpRight } from "./Icons";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
 
-function Navbar({ isDark, toggleTheme }) {
+function Navbar({ isDark, toggleTheme, onOpenPalette }) {
   return (
     <header
       className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-300"
@@ -50,22 +50,43 @@ function Navbar({ isDark, toggleTheme }) {
               01 / Discipline
             </a>
             <a
+              href="#work"
+              className="transition-colors hover:text-[var(--accent)]"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              02 / Work
+            </a>
+            <a
               href="#practice"
               className="transition-colors hover:text-[var(--accent)]"
               style={{ color: "var(--ink-secondary)" }}
             >
-              02 / Practice
+              03 / Practice
             </a>
             <a
               href="#connect"
               className="transition-colors hover:text-[var(--accent)]"
               style={{ color: "var(--ink-secondary)" }}
             >
-              03 / Connect
+              04 / Connect
             </a>
           </div>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              title="Open Command Palette (Ctrl+K / ⌘K)"
+              className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-mono-tech text-xs transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              style={{
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--bg-surface)",
+                color: "var(--ink-secondary)",
+              }}
+            >
+              <span>⌘K</span>
+            </button>
+
             <a
               href={PORTFOLIO_DATA.links.resume}
               target="_blank"

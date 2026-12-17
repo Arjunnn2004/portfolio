@@ -51,8 +51,61 @@ export const PORTFOLIO_DATA = {
       tags: ["FastAPI", "Model Serving", "MLOps"],
     },
   ],
+  techStack: [
+    {
+      category: "Core ML",
+      name: "PyTorch & Transformers",
+      detail: "Model training, LoRA/PEFT fine-tuning, and custom evaluation loops.",
+    },
+    {
+      category: "LLM Systems",
+      name: "RAG & Agentic Workflows",
+      detail: "Hybrid retrieval, chunking, reranking, and structured tool calling.",
+    },
+    {
+      category: "Retrieval",
+      name: "Vector Search & Embeddings",
+      detail: "Dense/sparse indexing with FAISS, Chroma, and pgvector.",
+    },
+    {
+      category: "Backend",
+      name: "FastAPI & Python",
+      detail: "Async inference endpoints, streaming SSE, and typed schemas.",
+    },
+    {
+      category: "Infra",
+      name: "Docker & MLOps",
+      detail: "Reproducible containers, experiment tracking, and CI pipelines.",
+    },
+    {
+      category: "Interface",
+      name: "React & Tailwind CSS",
+      detail: "Responsive AI product frontends with real-time streaming UX.",
+    },
+  ],
+  botPrompts: [
+    {
+      id: "stack",
+      question: "What's your core AI/ML stack?",
+      answer:
+        "My core stack centers on PyTorch, Hugging Face Transformers, and FastAPI for modeling and serving—paired with RAG/vector search pipelines, Docker for deployment, and React for clean AI product interfaces.",
+    },
+    {
+      id: "workflow",
+      question: "How do you ship models to prod?",
+      answer:
+        "I start with clean data and evaluation baselines, iterate on modeling or RAG retrieval quality, then wrap the system in typed FastAPI services with low-latency inference and reproducible containers.",
+    },
+    {
+      id: "contact",
+      question: "How can I reach Arjun?",
+      answer:
+        "You can email randomhila7682@gmail.com, message +91 90275 96874 on WhatsApp, or explore repositories at github.com/arjunnn2004.",
+    },
+  ],
   links: {
     github: "https://github.com/arjunnn2004",
+    githubUsername: "arjunnn2004",
     resume:
       "https://drive.google.com/file/d/1aY5J7xmdEYBXgcMB7Mb32B5sZk6eegpb/view?usp=sharing",
     email: "randomhila7682@gmail.com",

@@ -20,7 +20,7 @@ function PracticeSection() {
               className="font-mono-tech text-xs uppercase tracking-[0.25em]"
               style={{ color: "var(--accent)" }}
             >
-              02 / Practice
+              03 / Practice
             </span>
             <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
               From research to production.

@@ -58,7 +58,7 @@ function ConnectSection() {
             className="font-mono-tech text-xs uppercase tracking-[0.25em]"
             style={{ color: "var(--accent)" }}
           >
-            03 / Connect
+            04 / Connect
           </span>
           <h2 className="font-display mt-2 text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
             Let&apos;s build something memorable.
