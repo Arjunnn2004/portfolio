@@ -1,22 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import Contact from './components/contact.jsx'
-import { BrowserRouter,Routes,Route } from 'react-router'
-import Layout from './components/layout'
-import User from './components/User.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import "./index.css";
+import App from "./App.jsx";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout />}>
-              <Route index element={<App />} />
-              <Route path="contact" element={<Contact />} />
-              <Route path="user/:id/:Name" element={<User/>}/>
-            </Route>
+        <Route path="/" element={<App />} />
+        <Route path="/contact" element={<App initialSection="connect" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>
-)
+);
