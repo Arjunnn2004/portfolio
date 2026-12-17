@@ -16,12 +16,12 @@ function Navbar({ isDark, toggleTheme }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
         {/* Brand Monogram + Live Status */}
         <a href="#top" className="group flex items-center gap-3.5">
-          <span
-            className="font-display flex h-10 w-10 items-center justify-center border text-base font-extrabold tracking-tight transition-colors duration-200 group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
+          <img
+            src="/favicon.svg"
+            alt={`${PORTFOLIO_DATA.name} logo`}
+            className="h-10 w-10 border transition-transform duration-200 group-hover:scale-[1.03]"
             style={{ borderColor: "var(--border-strong)" }}
-          >
-            {PORTFOLIO_DATA.monogram}
-          </span>
+          />
           <div className="hidden sm:flex flex-col">
             <span className="text-sm font-semibold tracking-tight">
               {PORTFOLIO_DATA.name}
